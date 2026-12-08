@@ -1,6 +1,9 @@
 import { getString, initLocale } from "./utils/locale";
 import { registerPrefsScripts } from "./modules/preferenceScript";
 import { createZToolkit } from "./utils/ztoolkit";
+import { registerAutoMerge } from "./modules/autoMerge";
+
+let unregisterAutoMerge: (() => void) | undefined;
 
 async function onStartup() {
   await Promise.all([
@@ -17,6 +20,8 @@ async function onStartup() {
     label: getString("prefs-title"),
     image: `chrome://${addon.data.config.addonRef}/content/icons/favicon.png`,
   });
+
+  unregisterAutoMerge = registerAutoMerge();
 
   await Promise.all(
     Zotero.getMainWindows().map((win) => onMainWindowLoad(win)),
@@ -37,6 +42,7 @@ async function onMainWindowUnload(_win: Window): Promise<void> {
 }
 
 function onShutdown(): void {
+  unregisterAutoMerge?.();
   ztoolkit.unregisterAll();
   addon.data.alive = false;
   // @ts-expect-error - Plugin instance is not typed

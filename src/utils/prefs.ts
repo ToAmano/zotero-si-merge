@@ -34,3 +34,17 @@ export function setPref<K extends keyof PluginPrefsMap>(
 export function clearPref(key: string) {
   return Zotero.Prefs.clear(`${PREFS_PREFIX}.${key}`, true);
 }
+
+import { MergeRecord } from "../modules/mergeRecord";
+import type { OriginalsMode } from "../modules/mergeCore";
+
+export function getOriginalsMode(): OriginalsMode {
+  return getPref("originals") === "trash" ? "trash" : "keep";
+}
+
+export function getRecord(): MergeRecord {
+  return new MergeRecord({
+    get: () => getPref("mergedRecord") || "{}",
+    set: (v) => setPref("mergedRecord", v),
+  });
+}

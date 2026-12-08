@@ -29,7 +29,11 @@ export interface MergeOutput {
 
 async function load(bytes: Uint8Array, index: number): Promise<PDFDocument> {
   try {
-    return await PDFDocument.load(bytes, { ignoreEncryption: false });
+    // Copy into this realm: IOUtils.read() may return a Uint8Array from another
+    // global, which fails pdf-lib's `instanceof Uint8Array` check.
+    return await PDFDocument.load(new Uint8Array(bytes), {
+      ignoreEncryption: false,
+    });
   } catch (e) {
     if (isEncryptedError(e)) {
       throw new MergeError("encrypted", `Input ${index} is encrypted`);

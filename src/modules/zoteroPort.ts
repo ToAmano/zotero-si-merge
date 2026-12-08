@@ -16,6 +16,7 @@ function toAnnotationData(a: Zotero.Item): AnnotationData {
     sortIndex: a.annotationSortIndex,
     position: a.annotationPosition,
     tags: a.getTags().map((t) => ({ name: t.tag, type: t.type })),
+    isExternal: !!a.annotationIsExternal,
   };
 }
 
@@ -64,7 +65,7 @@ export class ItemPort implements ZoteroPort {
     const a = getItem(id);
     const path = await a.getFilePathAsync();
     if (!path) throw new Error(`No file for attachment ${a.key}`);
-    return IOUtils.read(path);
+    return new Uint8Array(await IOUtils.read(path));
   }
 
   async importMerged(bytes: Uint8Array) {
@@ -128,7 +129,9 @@ export class ItemPort implements ZoteroPort {
         ztoolkit.log("simerge: image annotation render failed", e);
       }
     }
-    return target.getAnnotations().length;
+    return target
+      .getAnnotations()
+      .filter((a: Zotero.Item) => !a.annotationIsExternal).length;
   }
 
   async trash(ids: number[]) {

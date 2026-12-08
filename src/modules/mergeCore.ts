@@ -4,7 +4,10 @@ import { mergePdfs } from "./pdfMerge";
 import { remapAnnotation, type AnnotationData } from "./annotationRemap";
 import type { MergeRecord } from "./mergeRecord";
 
-export const MERGED_TITLE = "Full Text PDF (with SI)";
+import { MERGED_TITLE } from "./classify";
+export { MERGED_TITLE };
+
+const inFlight = new Set<string>();
 
 export type OriginalsMode = "keep" | "trash";
 
@@ -38,10 +41,27 @@ export async function mergeItemWith(
 ): Promise<MergeResult> {
   const parent = await port.parent();
   if (parent.deleted) return { status: "skipped", reason: "parent-trashed" };
+  const flightKey = `${parent.libraryID}/${parent.key}`;
+  if (inFlight.has(flightKey))
+    return { status: "skipped", reason: "in-progress" };
+  inFlight.add(flightKey);
+  try {
+    return await mergeSources(port, record, opts, parent);
+  } finally {
+    inFlight.delete(flightKey);
+  }
+}
 
+async function mergeSources(
+  port: ZoteroPort,
+  record: MergeRecord,
+  opts: { originals: OriginalsMode },
+  parent: { libraryID: number; key: string },
+): Promise<MergeResult> {
   const pick = pickSources(await port.attachments());
   if (!pick.ok) return { status: "skipped", reason: pick.reason };
   const sources = [pick.sources.main, ...pick.sources.supplements];
+  const oldMerged = pick.sources.replacesMerged ? pick.sources.main : undefined;
 
   let imported: { id: number; key: string } | undefined;
   try {
@@ -60,7 +80,9 @@ export async function mergeItemWith(
     let expectedAnnotations = 0;
     let offset = 0;
     for (const [i, s] of sources.entries()) {
-      const anns = await port.getAnnotations(s.id);
+      const anns = (await port.getAnnotations(s.id)).filter(
+        (a) => !a.isExternal,
+      );
       expectedAnnotations += anns.length;
       for (const a of anns) {
         await port.saveAnnotation(imported.id, remapAnnotation(a, offset));
@@ -73,9 +95,14 @@ export async function mergeItemWith(
     record.mark(parent.libraryID, parent.key, imported.key);
 
     let trashedOriginals = false;
-    if (opts.originals === "trash" && annotationsOk) {
-      await port.trash(sources.map((s) => s.id));
-      trashedOriginals = true;
+    if (annotationsOk) {
+      // A replaced merged output is our own file: always move it to the trash.
+      const toTrash = (opts.originals === "trash" ? sources : [])
+        .map((s) => s.id)
+        .filter((id) => id !== oldMerged?.id);
+      if (oldMerged) toTrash.push(oldMerged.id);
+      if (toTrash.length) await port.trash(toTrash);
+      trashedOriginals = opts.originals === "trash";
     }
     return { status: "merged", attachmentID: imported.id, trashedOriginals };
   } catch (e) {

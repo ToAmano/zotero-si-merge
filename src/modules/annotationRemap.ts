@@ -10,6 +10,8 @@ export interface AnnotationData {
   /** JSON string with at least { pageIndex } */
   position: string;
   tags?: { name: string; type?: number }[];
+  /** Imported from the PDF file itself; travels with the page, not copied. */
+  isExternal?: boolean;
 }
 
 export function remapAnnotation(

@@ -2,6 +2,7 @@ import { config } from "../package.json";
 import { ColumnOptions, DialogHelper } from "zotero-plugin-toolkit";
 import hooks from "./hooks";
 import { mergeItem } from "./modules/mergeService";
+import { mergeSelected } from "./modules/menu";
 import { createZToolkit } from "./utils/ztoolkit";
 
 class Addon {
@@ -25,7 +26,10 @@ class Addon {
   // Lifecycle hooks
   public hooks: typeof hooks;
   // APIs
-  public api: { mergeItem: typeof mergeItem };
+  public api: {
+    mergeItem: typeof mergeItem;
+    mergeSelected: typeof mergeSelected;
+  };
 
   constructor() {
     this.data = {
@@ -36,7 +40,7 @@ class Addon {
       ztoolkit: createZToolkit(),
     };
     this.hooks = hooks;
-    this.api = { mergeItem };
+    this.api = { mergeItem, mergeSelected };
   }
 }
 

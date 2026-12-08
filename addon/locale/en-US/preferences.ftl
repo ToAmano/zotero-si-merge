@@ -1,5 +1,9 @@
-pref-title = Addon Template Example
-pref-enable =
-    .label = Enable
-pref-input = Input
-pref-help = { $name } Build { $version } { $time }
+pref-title = Zotero SI Merge
+pref-auto =
+    .label = Merge automatically after saving a paper
+pref-originals = Original files:
+pref-keep =
+    .label = Keep
+pref-trash =
+    .label = Move to Zotero trash
+pref-help = { $name } { $version }

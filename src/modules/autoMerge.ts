@@ -30,7 +30,9 @@ async function runForKey(key: string): Promise<"done" | "retry"> {
   const parent = Zotero.Items.getByLibraryAndKey(Number(lib), parentKey);
   if (!parent || parent.deleted) return "done";
   const r = await mergeItem(parent);
-  return r.status === "skipped" && RETRY_REASONS.has(r.reason) ? "retry" : "done";
+  return r.status === "skipped" && RETRY_REASONS.has(r.reason)
+    ? "retry"
+    : "done";
 }
 
 /** Starts watching for new PDF attachments; returns an unregister function. */

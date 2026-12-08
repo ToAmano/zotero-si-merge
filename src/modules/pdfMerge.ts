@@ -34,7 +34,10 @@ async function load(bytes: Uint8Array, index: number): Promise<PDFDocument> {
     if (isEncryptedError(e)) {
       throw new MergeError("encrypted", `Input ${index} is encrypted`);
     }
-    throw new MergeError("unreadable", `Input ${index} is not a readable PDF: ${e}`);
+    throw new MergeError(
+      "unreadable",
+      `Input ${index} is not a readable PDF: ${e}`,
+    );
   }
 }
 

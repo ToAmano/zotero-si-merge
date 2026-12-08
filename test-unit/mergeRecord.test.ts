@@ -3,7 +3,15 @@ import assert from "node:assert/strict";
 import { MergeRecord, type Storage } from "../src/modules/mergeRecord";
 
 function mem(initial = "{}"): Storage & { value: string } {
-  return { value: initial, get() { return this.value; }, set(v: string) { this.value = v; } };
+  return {
+    value: initial,
+    get() {
+      return this.value;
+    },
+    set(v: string) {
+      this.value = v;
+    },
+  };
 }
 
 test("isMergedAfterMark", () => {

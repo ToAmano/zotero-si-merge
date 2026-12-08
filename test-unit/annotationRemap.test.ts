@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { remapAnnotation, type AnnotationData } from "../src/modules/annotationRemap";
+import {
+  remapAnnotation,
+  type AnnotationData,
+} from "../src/modules/annotationRemap";
 
 const base: AnnotationData = {
   type: "highlight",
@@ -28,7 +31,14 @@ test("shiftsPageIndexAndSortIndex", () => {
 });
 
 test("keepsOtherFields", () => {
-  const a: AnnotationData = { ...base, type: "ink", comment: "c", color: "#ff0000", tags: [{ name: "x" }], pageLabel: "S3" };
+  const a: AnnotationData = {
+    ...base,
+    type: "ink",
+    comment: "c",
+    color: "#ff0000",
+    tags: [{ name: "x" }],
+    pageLabel: "S3",
+  };
   const out = remapAnnotation(a, 5);
   assert.equal(out.type, "ink");
   assert.equal(out.comment, "c");
@@ -40,9 +50,19 @@ test("keepsOtherFields", () => {
 test("keepsPositionExtraFields", () => {
   const a: AnnotationData = {
     ...base,
-    position: JSON.stringify({ pageIndex: 0, paths: [[1, 2, 3, 4]], width: 2, rotation: 90 }),
+    position: JSON.stringify({
+      pageIndex: 0,
+      paths: [[1, 2, 3, 4]],
+      width: 2,
+      rotation: 90,
+    }),
     sortIndex: "00000|000000|00010",
   };
   const pos = JSON.parse(remapAnnotation(a, 3).position);
-  assert.deepEqual(pos, { pageIndex: 3, paths: [[1, 2, 3, 4]], width: 2, rotation: 90 });
+  assert.deepEqual(pos, {
+    pageIndex: 3,
+    paths: [[1, 2, 3, 4]],
+    width: 2,
+    rotation: 90,
+  });
 });

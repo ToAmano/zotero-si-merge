@@ -2,6 +2,7 @@ import { getString, initLocale } from "./utils/locale";
 import { registerPrefsScripts } from "./modules/preferenceScript";
 import { createZToolkit } from "./utils/ztoolkit";
 import { registerAutoMerge } from "./modules/autoMerge";
+import { registerMenu } from "./modules/menu";
 
 let unregisterAutoMerge: (() => void) | undefined;
 
@@ -22,6 +23,7 @@ async function onStartup() {
   });
 
   unregisterAutoMerge = registerAutoMerge();
+  registerMenu();
 
   await Promise.all(
     Zotero.getMainWindows().map((win) => onMainWindowLoad(win)),

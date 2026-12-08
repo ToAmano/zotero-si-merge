@@ -1,0 +1,9 @@
+pref-title = Zotero SI Merge
+pref-auto =
+    .label = 論文を保存したら自動で結合する
+pref-originals = 元のファイル:
+pref-keep =
+    .label = 残す
+pref-trash =
+    .label = Zoteroのゴミ箱に移す
+pref-help = { $name } { $version }

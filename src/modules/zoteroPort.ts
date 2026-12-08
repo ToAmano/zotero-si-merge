@@ -1,5 +1,9 @@
 import type { AnnotationData } from "./annotationRemap";
-import { MERGED_TITLE, type PortAttachment, type ZoteroPort } from "./mergeCore";
+import {
+  MERGED_TITLE,
+  type PortAttachment,
+  type ZoteroPort,
+} from "./mergeCore";
 import type { MergeRecord } from "./mergeRecord";
 
 function toAnnotationData(a: Zotero.Item): AnnotationData {
@@ -113,7 +117,11 @@ export class ItemPort implements ZoteroPort {
 
   async countAnnotations(id: number) {
     const target = getItem(id);
-    if (target.getAnnotations().some((a: Zotero.Item) => a.annotationType === "image")) {
+    if (
+      target
+        .getAnnotations()
+        .some((a: Zotero.Item) => a.annotationType === "image")
+    ) {
       try {
         await (Zotero as any).PDFWorker.renderAttachmentAnnotations(id);
       } catch (e) {

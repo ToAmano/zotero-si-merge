@@ -1,4 +1,8 @@
-import { mergeItemWith, type MergeResult, type OriginalsMode } from "./mergeCore";
+import {
+  mergeItemWith,
+  type MergeResult,
+  type OriginalsMode,
+} from "./mergeCore";
 import { ItemPort } from "./zoteroPort";
 import { getOriginalsMode, getRecord } from "../utils/prefs";
 

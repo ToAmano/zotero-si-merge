@@ -46,7 +46,10 @@ export class DebounceScheduler {
   }
 
   private arm(key: string, entry: Entry): void {
-    entry.handle = this.clock.setTimeout(() => this.fire(key, entry), this.quietMs);
+    entry.handle = this.clock.setTimeout(
+      () => this.fire(key, entry),
+      this.quietMs,
+    );
   }
 
   private async fire(key: string, entry: Entry): Promise<void> {

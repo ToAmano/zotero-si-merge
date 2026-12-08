@@ -1,0 +1,3 @@
+prefs-title = SI Merge
+merge-summary = 結合 { $merged } 件、スキップ { $skipped } 件、失敗 { $failed } 件
+merge-running = 本文とSIのPDFを結合しています…

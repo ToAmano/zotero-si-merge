@@ -14,7 +14,7 @@
 
 - Zotero 7 or later only (`strict_min_version` "6.999" in manifest, as the template sets).
 - No external programs; only pdf-lib is bundled for PDF work.
-- Plugin name "Zotero SI Merge"; addonRef `simerge`; addonInstance `SIMerge`; addonID `simerge@dirac6582.github.io`; prefs prefix `extensions.zotero.simerge`.
+- Plugin name "Zotero SI Merge"; addonRef `simerge`; addonInstance `SIMerge`; addonID `simerge@toamano.github.io`; prefs prefix `extensions.zotero.simerge`.
 - License MIT.
 - UI strings in English (`en-US`) and Japanese (`ja-JP`).
 - Defaults: auto-merge on, originals "keep".

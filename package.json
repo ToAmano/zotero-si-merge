@@ -5,7 +5,7 @@
   "description": "Append supplementary-information PDFs to the main PDF in Zotero",
   "config": {
     "addonName": "Zotero SI Merge",
-    "addonID": "simerge@dirac6582.github.io",
+    "addonID": "simerge@toamano.github.io",
     "addonRef": "simerge",
     "addonInstance": "SIMerge",
     "prefsPrefix": "extensions.zotero.simerge"
@@ -14,7 +14,7 @@
     "type": "git",
     "url": "git+https://github.com/ToAmano/zotero-si-merge.git"
   },
-  "author": "dirac6582",
+  "author": "ToAmano",
   "bugs": {
     "url": "https://github.com/ToAmano/zotero-si-merge/issues"
   },

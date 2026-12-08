@@ -1,0 +1,3 @@
+prefs-title = SI Merge
+merge-summary = { $merged } merged, { $skipped } skipped, { $failed } failed
+merge-running = Merging main PDF and SI…

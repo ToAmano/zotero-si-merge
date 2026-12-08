@@ -1,0 +1,9 @@
+pref-title = Zotero SI Merge
+pref-auto =
+    .label = Merge automatically after saving a paper
+pref-originals = Original files:
+pref-keep =
+    .label = Keep
+pref-trash =
+    .label = Move to Zotero trash
+pref-help = { $name } { $version }

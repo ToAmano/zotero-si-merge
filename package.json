@@ -12,13 +12,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dirac6582/zotero-si-merge.git"
+    "url": "git+https://github.com/ToAmano/zotero-si-merge.git"
   },
   "author": "dirac6582",
   "bugs": {
-    "url": "https://github.com/dirac6582/zotero-si-merge/issues"
+    "url": "https://github.com/ToAmano/zotero-si-merge/issues"
   },
-  "homepage": "https://github.com/dirac6582/zotero-si-merge#readme",
+  "homepage": "https://github.com/ToAmano/zotero-si-merge#readme",
   "license": "MIT",
   "scripts": {
     "start": "zotero-plugin serve",
